@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+<head>
+    <title>Busses</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3><i class="bi bi-bus-front"></i> Busses</h3>
+        <a th:href="@{/busses/new}" sec:authorize="hasRole('ADMIN')" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Add Bus
+        </a>
+    </div>
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Agency</th>
+                        <th>Origin</th>
+                        <th>Destination</th>
+                        <th sec:authorize="hasRole('ADMIN')">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="b : ${busses}">
+                        <td th:text="${b.id}"></td>
+                        <td th:text="${b.agency}"></td>
+                        <td>
+                            <i class="bi bi-geo-alt text-muted"></i>
+                            <span th:text="${b.origin}"></span>
+                        </td>
+                        <td>
+                            <i class="bi bi-geo-alt-fill text-primary"></i>
+                            <span th:text="${b.destination}"></span>
+                        </td>
+                        <td sec:authorize="hasRole('ADMIN')">
+                            <a th:href="@{/busses/edit/{id}(id=${b.id})}" class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <form th:action="@{/busses/delete/{id}(id=${b.id})}" method="post" class="d-inline"
+                                  onsubmit="return confirm('Delete this bus?')">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(busses)}">
+                        <td colspan="5" class="text-center text-muted py-3">No busses found.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+<head>
+    <title>Travels</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3><i class="bi bi-journal-text"></i> Travels</h3>
+        <a th:href="@{/travels/new}" class="btn btn-warning">
+            <i class="bi bi-plus-circle"></i> Add Travel
+        </a>
+    </div>
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Passenger</th>
+                        <th>Bus / Route</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Seat</th>
+                        <th>Price</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="t : ${travels}">
+                        <td th:text="${t.id}"></td>
+                        <td th:text="${t.passengerName}"></td>
+                        <td>
+                            <span th:text="${t.busAgency}"></span>
+                            <small class="text-muted">
+                                (<span th:text="${t.busOrigin}"></span> →
+                                <span th:text="${t.busDestination}"></span>)
+                            </small>
+                        </td>
+                        <td th:text="${t.date}"></td>
+                        <td th:text="${t.time}"></td>
+                        <td th:text="${t.seat}"></td>
+                        <td th:text="${'₺' + t.price}"></td>
+                        <td>
+                            <a th:href="@{/travels/edit/{id}(id=${t.id})}" class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <form th:action="@{/travels/delete/{id}(id=${t.id})}" method="post" class="d-inline"
+                                  onsubmit="return confirm('Delete this travel?')">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(travels)}">
+                        <td colspan="8" class="text-center text-muted py-3">No travels found.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>
